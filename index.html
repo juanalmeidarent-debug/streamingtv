@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streaming TV Advertising Research – WAFS & BTE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background: #F5F3EF;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+  }
+
+  /* HEADER */
+  .header {
+    background: #0B2545;
+    padding: 2.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.12);
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.07);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .company-name {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: #C9A84C;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .report-title {
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+  .report-meta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 8px;
+  }
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    color: #C9A84C;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    flex-shrink: 0;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #C9A84C;
+  }
+
+  /* META ROW */
+  .meta-row {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .meta-item {}
+  .meta-lbl {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 3px;
+  }
+  .meta-val {
+    font-size: 13px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  /* CONTENT */
+  .content { padding: 2.5rem 3rem; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 1rem;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #EEECE6;
+    margin: 0 0 2rem;
+  }
+
+  /* MARKET STATS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .metric-card {
+    background: #F8F7F4;
+    border-radius: 12px;
+    padding: 1.1rem 1rem;
+    border: 1px solid #EEECE6;
+  }
+  .metric-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .metric-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .metric-value {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: #0B2545;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-sub { font-size: 11px; color: #aaa; line-height: 1.3; }
+
+  /* PLATFORM TABLE */
+  .platform-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2.5rem;
+    font-size: 12px;
+  }
+  .platform-table th {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    padding: 10px 14px;
+    text-align: left;
+    background: #F8F7F4;
+    border-bottom: 1px solid #EEECE6;
+  }
+  .platform-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #F0EEE8;
+    color: #333;
+    vertical-align: middle;
+  }
+  .platform-table tr:last-child td { border-bottom: none; }
+  .platform-table tr:hover td { background: #FAFAF8; }
+  .td-name {
+    font-weight: 500;
+    color: #0B2545;
+    font-size: 13px;
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+  .pill-green { background: #dcfce7; color: #166534; }
+  .pill-amber { background: #fef3c7; color: #92400e; }
+  .pill-blue { background: #dbeafe; color: #1e40af; }
+  .pill-red { background: #fee2e2; color: #991b1b; }
+
+  /* PLATFORM DETAIL CARDS */
+  .platforms-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .pcard {
+    background: #F8F7F4;
+    border: 1px solid #EEECE6;
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+  .pcard.recommended {
+    background: #0B2545;
+    border-color: #0B2545;
+  }
+  .pcard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .pcard-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: #0B2545;
+  }
+  .pcard.recommended .pcard-name { color: #ffffff; }
+  .pcard-sub {
+    font-size: 11px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .pcard.recommended .pcard-sub { color: rgba(255,255,255,0.5); }
+  .pcard-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #EEECE6;
+  }
+  .pcard.recommended .pcard-stats { border-bottom-color: rgba(255,255,255,0.1); }
+  .pstat {}
+  .pstat-val {
+    font-family: "Playfair Display", serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #0B2545;
+    line-height: 1;
+  }
+  .pcard.recommended .pstat-val { color: #C9A84C; }
+  .pstat-lbl { font-size: 10px; color: #aaa; }
+  .pcard.recommended .pstat-lbl { color: rgba(255,255,255,0.4); }
+
+  .pros-cons-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pc-box { padding: 8px 10px; border-radius: 6px; }
+  .pc-pros { background: #f0fdf4; }
+  .pc-cons { background: #fff5f5; }
+  .pcard.recommended .pc-pros { background: rgba(67,233,123,0.1); }
+  .pcard.recommended .pc-cons { background: rgba(255,107,107,0.1); }
+  .pc-title {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .pc-pros .pc-title { color: #166534; }
+  .pc-cons .pc-title { color: #991b1b; }
+  .pcard.recommended .pc-pros .pc-title { color: #4ade80; }
+  .pcard.recommended .pc-cons .pc-title { color: #f87171; }
+  .pc-list { list-style: none; }
+  .pc-list li {
+    font-size: 11px;
+    color: #555;
+    padding: 2px 0 2px 12px;
+    position: relative;
+  }
+  .pcard.recommended .pc-list li { color: rgba(255,255,255,0.65); }
+  .pc-pros .pc-list li::before { content: "+"; position: absolute; left: 0; color: #166534; font-weight: 600; font-size: 11px; }
+  .pc-cons .pc-list li::before { content: "–"; position: absolute; left: 0; color: #991b1b; font-weight: 600; font-size: 11px; }
+  .pcard.recommended .pc-pros .pc-list li::before { color: #4ade80; }
+  .pcard.recommended .pc-cons .pc-list li::before { color: #f87171; }
+
+  /* BUDGET TIERS */
+  .budget-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .budget-card {
+    border: 1px solid #EEECE6;
+    border-radius: 12px;
+    padding: 1.1rem;
+    background: #ffffff;
+  }
+  .budget-tier {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .budget-amount {
+    font-family: "Playfair Display", serif;
+    font-size: 26px;
+    font-weight: 500;
+    color: #0B2545;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .budget-period { font-size: 11px; color: #aaa; margin-bottom: 10px; }
+  .budget-features { list-style: none; }
+  .budget-features li {
+    font-size: 11px;
+    color: #666;
+    padding: 4px 0 4px 14px;
+    position: relative;
+    border-bottom: 1px solid #F0EEE8;
+  }
+  .budget-features li:last-child { border-bottom: none; }
+  .budget-features li::before { content: "·"; position: absolute; left: 0; color: #C9A84C; font-size: 18px; top: -1px; }
+
+  /* RECOMMENDATIONS */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .rec-card {
+    background: #F8F7F4;
+    border: 1px solid #EEECE6;
+    border-radius: 12px;
+    padding: 1.2rem;
+  }
+  .rec-brand {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C9A84C;
+    margin-bottom: 6px;
+  }
+  .rec-title {
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #0B2545;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .rec-list { list-style: none; }
+  .rec-list li {
+    font-size: 12px;
+    color: #555;
+    padding: 5px 0 5px 14px;
+    position: relative;
+    border-bottom: 1px solid #EEECE6;
+    line-height: 1.4;
+  }
+  .rec-list li:last-child { border-bottom: none; }
+  .rec-list li::before { content: "→"; position: absolute; left: 0; color: #C9A84C; font-size: 11px; top: 6px; }
+
+  /* NEXT STEPS */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .step-card {
+    border: 1px solid #EEECE6;
+    border-radius: 12px;
+    padding: 1.1rem;
+    background: #ffffff;
+  }
+  .step-num {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    color: #EEECE6;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .step-title { font-size: 12px; font-weight: 500; color: #0B2545; margin-bottom: 4px; }
+  .step-body { font-size: 11px; color: #888; line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    background: #F8F7F4;
+    padding: 1.2rem 3rem;
+    border-top: 1px solid #EEECE6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left { font-size: 11px; color: #aaa; }
+  .footer-right { font-size: 11px; color: #C9A84C; font-weight: 500; }
+
+  .insight-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+  }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <p class="company-name">WAFS &amp; BTE · Research Report</p>
+        <h1 class="report-title">Streaming TV Advertising<br>Platform Analysis</h1>
+        <p class="report-meta">Hulu &nbsp;·&nbsp; Roku &nbsp;·&nbsp; Amazon Fire TV &nbsp;·&nbsp; Adwave &nbsp;·&nbsp; May 2026</p>
+      </div>
+      <span class="status-badge"><span class="status-dot"></span>Research Complete</span>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <p class="meta-lbl">Prepared by</p>
+        <p class="meta-val">Juan Almeida</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-lbl">Date</p>
+        <p class="meta-val">May 2026</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-lbl">Companies</p>
+        <p class="meta-val">WAFS &amp; BTE</p>
+      </div>
+      <div class="meta-item">
+        <p class="meta-lbl">Platforms Analyzed</p>
+        <p class="meta-val">4 Platforms</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- MARKET OVERVIEW -->
+    <p class="section-label">Market Overview — 2026</p>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#e0e9f5;">📺</div>
+        <p class="metric-label">U.S. CTV Ad Spend</p>
+        <p class="metric-value">$36B</p>
+        <p class="metric-sub">Projected 2026, up from $28B in 2024</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#dcfce7;">💵</div>
+        <p class="metric-label">Entry Point</p>
+        <p class="metric-value">$50</p>
+        <p class="metric-sub">Minimum via programmatic platforms</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#fef9ec;">📊</div>
+        <p class="metric-label">Avg. CPM Range</p>
+        <p class="metric-value">$15–35</p>
+        <p class="metric-sub">Cost per 1,000 impressions</p>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon" style="background:#f3e8ff;">🎯</div>
+        <p class="metric-label">Hulu vs Social</p>
+        <p class="metric-value">73%</p>
+        <p class="metric-sub">More effective than social media ads</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- COMPARISON TABLE -->
+    <p class="section-label">Platform Comparison</p>
+    <table class="platform-table" style="margin-bottom:2.5rem;">
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Min. Budget</th>
+          <th>CPM Range</th>
+          <th>Audience Reach</th>
+          <th>Local Targeting</th>
+          <th>Best Fit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="td-name">Hulu / Disney+</span></td>
+          <td>$500 / campaign</td>
+          <td>$20–60</td>
+          <td>55M+ subscribers</td>
+          <td><span class="pill pill-green">State / City</span></td>
+          <td><span class="pill pill-blue">BTE National</span></td>
+        </tr>
+        <tr>
+          <td><span class="td-name">Roku</span></td>
+          <td>$500 / campaign</td>
+          <td>$20–60</td>
+          <td>90M+ households</td>
+          <td><span class="pill pill-green">ZIP Code</span></td>
+          <td><span class="pill pill-blue">WAFS Local</span></td>
+        </tr>
+        <tr>
+          <td><span class="td-name">Amazon Fire TV</span></td>
+          <td>$10K+ direct</td>
+          <td>$25–45</td>
+          <td>250M+ devices</td>
+          <td><span class="pill pill-amber">Limited</span></td>
+          <td><span class="pill pill-amber">Scale Phase</span></td>
+        </tr>
+        <tr>
+          <td><span class="td-name" style="color:#C9A84C;">⭐ Adwave</span></td>
+          <td><strong>$50 minimum</strong></td>
+          <td>$15–30</td>
+          <td>100+ channels</td>
+          <td><span class="pill pill-green">ZIP Code</span></td>
+          <td><span class="pill pill-green">Both — Start Here</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+
+    <!-- PLATFORM DETAIL -->
+    <p class="section-label">Platform Details</p>
+    <div class="platforms-grid">
+
+      <div class="pcard">
+        <div class="pcard-header">
+          <span class="pcard-name">📺 Hulu / Disney+</span>
+          <span class="pill pill-blue">HIGH FIT — BTE</span>
+        </div>
+        <p class="pcard-sub">Owned by Disney · 55M+ subscribers · Non-skippable ads</p>
+        <div class="pcard-stats">
+          <div class="pstat"><div class="pstat-val">$500</div><div class="pstat-lbl">Min. Budget</div></div>
+          <div class="pstat"><div class="pstat-val">$20–60</div><div class="pstat-lbl">CPM</div></div>
+          <div class="pstat"><div class="pstat-val">15–30s</div><div class="pstat-lbl">Ad Format</div></div>
+        </div>
+        <div class="pros-cons-row">
+          <div class="pc-box pc-pros">
+            <p class="pc-title">Pros</p>
+            <ul class="pc-list">
+              <li>Non-skippable ads</li>
+              <li>Premium audience</li>
+              <li>Self-serve platform</li>
+              <li>Disney+ integration</li>
+            </ul>
+          </div>
+          <div class="pc-box pc-cons">
+            <p class="pc-title">Cons</p>
+            <ul class="pc-list">
+              <li>$500 minimum</li>
+              <li>Needs video creative</li>
+              <li>Direct = $50K+</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-header">
+          <span class="pcard-name">📡 Roku</span>
+          <span class="pill pill-blue">HIGH FIT — WAFS</span>
+        </div>
+        <p class="pcard-sub">#1 U.S. TV platform · 90M+ households · ZIP code targeting</p>
+        <div class="pcard-stats">
+          <div class="pstat"><div class="pstat-val">$500</div><div class="pstat-lbl">Min. Budget</div></div>
+          <div class="pstat"><div class="pstat-val">$20–60</div><div class="pstat-lbl">CPM</div></div>
+          <div class="pstat"><div class="pstat-val">47%</div><div class="pstat-lbl">U.S. TV Time</div></div>
+        </div>
+        <div class="pros-cons-row">
+          <div class="pc-box pc-pros">
+            <p class="pc-title">Pros</p>
+            <ul class="pc-list">
+              <li>Largest U.S. platform</li>
+              <li>ZIP code targeting</li>
+              <li>Self-serve available</li>
+              <li>First-party data</li>
+            </ul>
+          </div>
+          <div class="pc-box pc-cons">
+            <p class="pc-title">Cons</p>
+            <ul class="pc-list">
+              <li>$500 self-serve min.</li>
+              <li>Enterprise = $25K+</li>
+              <li>Needs video creative</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-header">
+          <span class="pcard-name">🔥 Amazon Fire TV</span>
+          <span class="pill pill-amber">MEDIUM — Scale Phase</span>
+        </div>
+        <p class="pcard-sub">#2 U.S. CTV · 250M+ devices · Amazon purchase data</p>
+        <div class="pcard-stats">
+          <div class="pstat"><div class="pstat-val">$10K+</div><div class="pstat-lbl">Direct Min.</div></div>
+          <div class="pstat"><div class="pstat-val">$25–45</div><div class="pstat-lbl">CPM</div></div>
+          <div class="pstat"><div class="pstat-val">36%</div><div class="pstat-lbl">U.S. CTV Users</div></div>
+        </div>
+        <div class="pros-cons-row">
+          <div class="pc-box pc-pros">
+            <p class="pc-title">Pros</p>
+            <ul class="pc-list">
+              <li>Amazon shopper data</li>
+              <li>Massive reach</li>
+              <li>Business targeting</li>
+              <li>Purchase history data</li>
+            </ul>
+          </div>
+          <div class="pc-box pc-cons">
+            <p class="pc-title">Cons</p>
+            <ul class="pc-list">
+              <li>Direct = $50K min.</li>
+              <li>Complex to set up</li>
+              <li>Less local targeting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pcard recommended">
+        <div class="pcard-header">
+          <span class="pcard-name">⚡ Adwave — Recommended</span>
+          <span class="pill pill-green">⭐ START HERE</span>
+        </div>
+        <p class="pcard-sub">Programmatic aggregator · 100+ channels incl. Hulu + Roku</p>
+        <div class="pcard-stats">
+          <div class="pstat"><div class="pstat-val">$50</div><div class="pstat-lbl">Min. Budget</div></div>
+          <div class="pstat"><div class="pstat-val">$15–30</div><div class="pstat-lbl">CPM</div></div>
+          <div class="pstat"><div class="pstat-val">10 min</div><div class="pstat-lbl">To Go Live</div></div>
+        </div>
+        <div class="pros-cons-row">
+          <div class="pc-box pc-pros">
+            <p class="pc-title">Pros</p>
+            <ul class="pc-list">
+              <li>$50 minimum only</li>
+              <li>AI creates your ad</li>
+              <li>Hulu + Roku + 100 channels</li>
+              <li>ZIP code targeting</li>
+            </ul>
+          </div>
+          <div class="pc-box pc-cons">
+            <p class="pc-title">Cons</p>
+            <ul class="pc-list">
+              <li>Less brand control</li>
+              <li>Aggregated (not direct)</li>
+              <li>Limited Amazon data</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- BUDGET TIERS -->
+    <p class="section-label">Investment Tiers</p>
+    <div class="budget-grid">
+      <div class="budget-card">
+        <p class="budget-tier" style="color:#16a34a;">Test Phase</p>
+        <p class="budget-amount">$50–200</p>
+        <p class="budget-period">per month</p>
+        <ul class="budget-features">
+          <li>Start with Adwave programmatic</li>
+          <li>AI generates ad creative</li>
+          <li>3,000–10,000 impressions</li>
+          <li>Test messaging and audience</li>
+          <li>Zero production cost</li>
+        </ul>
+      </div>
+      <div class="budget-card" style="border-color:#0B2545;">
+        <p class="budget-tier" style="color:#0B2545;">Growth Phase</p>
+        <p class="budget-amount">$500–1,500</p>
+        <p class="budget-period">per month</p>
+        <ul class="budget-features">
+          <li>Hulu + Roku self-serve</li>
+          <li>Target specific states / ZIP codes</li>
+          <li>15,000–50,000 impressions</li>
+          <li>A/B test ad versions</li>
+          <li>Professional video creative needed</li>
+        </ul>
+      </div>
+      <div class="budget-card">
+        <p class="budget-tier" style="color:#C9A84C;">Scale Phase</p>
+        <p class="budget-amount">$2,000+</p>
+        <p class="budget-period">per month</p>
+        <ul class="budget-features">
+          <li>Multi-platform campaigns</li>
+          <li>Full demographic targeting</li>
+          <li>Retargeting capabilities</li>
+          <li>Amazon Fire TV access</li>
+          <li>Monthly performance reporting</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- BRAND RECOMMENDATIONS -->
+    <p class="section-label">Strategic Recommendation</p>
+    <div class="two-col">
+      <div class="rec-card">
+        <p class="rec-brand">WAFS — Woodson Accounting</p>
+        <p class="rec-title">Start with Adwave, scale to Roku</p>
+        <ul class="rec-list">
+          <li>Target: Small business owners in Missouri and surrounding states</li>
+          <li>Phase 1: Adwave at $100–200/month — test messaging, low risk</li>
+          <li>Phase 2: Roku at $500/month — ZIP code targeting around Columbia + St. Louis</li>
+          <li>Creative: Adapt existing HeyGen videos to 30-second TV format</li>
+          <li>Audience: Business owners, self-employed, income $75K+, age 30–55</li>
+          <li>Goal: Brand awareness in Missouri + nationwide service area</li>
+        </ul>
+      </div>
+      <div class="rec-card">
+        <p class="rec-brand">BTE — Biz Tax Experts</p>
+        <p class="rec-title">Start with Adwave, scale to Hulu national</p>
+        <ul class="rec-list">
+          <li>Target: Transportation, construction, tech and restaurant business owners nationwide</li>
+          <li>Phase 1: Adwave at $150–300/month — multi-channel national reach</li>
+          <li>Phase 2: Hulu at $500/month — target by industry interest segment</li>
+          <li>Creative: Industry-specific 30s videos per vertical already produced</li>
+          <li>Audience: Business owners by industry (trucking, construction, tech)</li>
+          <li>Goal: National brand awareness + direct consultation bookings</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- NEXT STEPS -->
+    <p class="section-label">Recommended Next Steps</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <p class="step-num">01</p>
+        <p class="step-title">Create Adwave account</p>
+        <p class="step-body">Go to adwave.com and explore the platform. Test the AI creative generator using the WAFS and BTE brand assets.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-num">02</p>
+        <p class="step-title">Adapt video creative</p>
+        <p class="step-body">Trim one existing HeyGen video per brand to 30 seconds for TV format. Adwave can also generate the creative automatically.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-num">03</p>
+        <p class="step-title">Request test budget</p>
+        <p class="step-body">Present this report to Jessica and request $100–200 per brand for a first test campaign. Measure impressions and site traffic.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-num">04</p>
+        <p class="step-title">Launch test campaigns</p>
+        <p class="step-body">Run both brands on Adwave simultaneously. Compare performance after 30 days before scaling to Roku or Hulu direct.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-num">05</p>
+        <p class="step-title">Measure and scale</p>
+        <p class="step-body">Track impressions, video completion rate and website traffic lift. Scale the top-performing platform to $500/month.</p>
+      </div>
+      <div class="step-card">
+        <p class="step-num">06</p>
+        <p class="step-title">Graduate to direct</p>
+        <p class="step-body">Once proven, move WAFS to Roku Ads Manager and BTE to Hulu Disney Campaign Manager for premium placements.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <span class="footer-left">Sources: Adwave, MNTN, Boomcycle, Bluehost, Amazon Ads &nbsp;·&nbsp; May 2026</span>
+    <span class="footer-right">WAFS &amp; BTE · Internal Research</span>
+  </div>
+
+</div>
+</body>
+</html>
